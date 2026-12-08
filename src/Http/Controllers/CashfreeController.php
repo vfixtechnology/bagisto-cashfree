@@ -534,12 +534,7 @@ class CashfreeController extends Controller
 
     protected function getCartTotal($cart): float
     {
-        $shippingRate = $cart->selected_shipping_rate ? $cart->selected_shipping_rate->price : 0;
-
-        return round(
-            ((float) $cart->sub_total + (float) $cart->tax_total + (float) $shippingRate) - (float) $cart->discount_amount,
-            2
-        );
+        return round((float) $cart->grand_total, 2);
     }
 
     protected function logAmountMismatch($paidAmount, $cart, string $cashfreeOrderId): void
